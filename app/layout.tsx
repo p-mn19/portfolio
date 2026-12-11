@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-// @ts-ignore - CSS imports are handled by Next.js and do not require a named export.
+
 import "./globals.css";
 
 export const metadata: Metadata = {
