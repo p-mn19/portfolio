@@ -1,102 +1,124 @@
-# Poornima Menon — Interactive Space Portfolio
+# Portfolio
 
-A pixel-art space exploration game that holds a resume. Fly a ship through seven
-planets: each one opens a resume section. The readable HTML version lives at
-`/resume`, so nobody is locked out of the content.
+An interactive, space-themed portfolio for **Poornima Menon**. Instead of
+scrolling through a conventional page, visitors pilot a pixel-art ship across a
+small universe and discover each part of the portfolio on a different planet.
 
-Stack: Next.js App Router, React, TypeScript, Tailwind CSS, Three.js via React
-Three Fiber and drei, Framer Motion, Zustand, Lucide icons, Howler.
+The site also includes a readable, accessible resume page for visitors who
+prefer a traditional format.
 
-## Run it
+## Highlights
+
+- Seven explorable planets for profile, education, skills, experience, projects,
+  achievements, and contact details
+- Keyboard and touch controls, including an on-screen joystick for mobile
+- Live mini-map, interaction prompts, progress tracking, and a help overlay
+- Motion-aware experience that respects `prefers-reduced-motion`
+- Resume available as an accessible HTML page and as a downloadable original PDF
+- Pixel-art visuals, ambient audio, and procedural space effects built in the
+  browser
+
+## Tech stack
+
+- Next.js 15 with the App Router
+- React 19 and TypeScript
+- Three.js with React Three Fiber and Drei
+- Tailwind CSS
+- Zustand for game state
+- Framer Motion, Howler, and Lucide icons
+
+## Getting started
+
+### Prerequisites
+
+Install Node.js 18.18 or later.
+
+### Install and run
 
 ```bash
 npm install
-npm run dev      # http://localhost:3000
-npm run build    # production build (zero TypeScript errors)
-npm run start    # run the production build
-npm run lint
+npm run dev
+```
+
+Open [http://localhost:3000](http://localhost:3000) in your browser.
+
+For a production build:
+
+```bash
+npm run build
+npm run start
 ```
 
 ## Controls
 
 | Input | Action |
 | --- | --- |
-| `W A S D` / arrow keys | Move the ship |
-| `Shift` | Speed boost |
-| `E` or `Space` | Explore the nearest planet |
-| `ESC` | Close the panel or help |
+| `W` `A` `S` `D` or arrow keys | Fly the ship |
+| `Shift` | Boost |
+| `E` or `Space` | Interact with a nearby planet |
+| `Esc` | Close the current panel or help overlay |
 | `M` | Toggle the mini-map |
-| `H` | Help / settings / accessible menu |
+| `H` | Open help and settings |
 
-On touch devices a pixel joystick and an INTERACT button appear. Sound is off
-until you turn it on with the speaker button.
+On touch devices, the game shows a virtual joystick and interact button.
+
+## Routes
+
+| Route | Purpose |
+| --- | --- |
+| `/` | Interactive portfolio universe |
+| `/resume` | Readable, accessible resume |
+| `/Poornima_resume.pdf` | Original downloadable resume PDF |
 
 ## Project structure
 
-```
-app/
-  page.tsx              game shell (start screen, HUD, panels, mobile controls)
-  resume/page.tsx       accessible HTML resume + PDF download
-  layout.tsx, globals.css
-components/
-  GameCanvas.tsx        R3F canvas, scene assembly, responsive camera
-  Spaceship.tsx         pixel ship, engine flame, exhaust trail
-  CameraController.tsx  damped follow camera
-  SpaceEnvironment.tsx  instanced stars, asteroid field, nebulae
-  Planet.tsx            planet bodies, orbiters, labels, interaction rings
-  GameHUD.tsx           name plate, resume, sound, help, status, mini-map toggle
-  MiniMap.tsx           canvas star map
-  InteractionPrompt.tsx proximity prompt + controls hint
-  PlanetInfoPanel.tsx   focus-trapped panel with lazy section content
-  StartScreen.tsx       title screen
-  MobileControls.tsx    virtual joystick + interact button
-  HelpOverlay.tsx       controls, settings, accessible section menu
-  PixelText.tsx         hand-authored 5x7 bitmap font renderer
-  PixelShip.tsx         start-screen ship art
-  ResumeButton.tsx      PDF download button
-  panels/               one component per planet (lazy loaded)
-data/                   ALL resume content lives here
-hooks/                  keyboard, movement, proximity, focus trap
-lib/                    gameState (per-frame refs), pixelTextures, audio, pixelFont
-store/gameStore.ts      Zustand state (discovery, proximity, panels, audio)
-public/Poornima_resume.pdf the downloadable PDF
+```text
+app/                    Routes, metadata, and global styles
+components/             Game scene, HUD, panels, and interface components
+components/panels/      One content panel for each portfolio section
+data/                   Resume content and planet definitions
+hooks/                  Movement, input, interaction, and focus handling
+lib/                    Audio, textures, fonts, and per-frame game state
+public/                 Static assets, including the resume PDF and audio
+store/                  Zustand store for exploration state
 ```
 
-## Where the content lives
+## Updating portfolio content
 
-Everything personal is in `/data` and comes from the real resume. Nothing else
-needs editing for content.
+Personal content is separated from the scene code so it can be maintained
+without editing game components.
 
-1. `data/profile.ts` — subtitle, tagline, about text, interests, focus note.
-2. `data/education.ts` — university, degree, specialization, duration,
-   graduation year, CGPA, coursework, academic achievements.
-3. `data/skills.ts` — skill categories and their items.
-4. `data/experience.ts` — mission logs: organisation, role, duration,
-   responsibilities, technologies, contributions, measurable outcomes.
-5. `data/projects.ts` — project name, description, problem, technologies,
-   features, contribution, `repoUrl`, `demoUrl` (leave `null` for no link; the UI
-   hides missing links).
-6. `data/achievements.ts` — certifications, hackathons, awards, academic items,
-   optional `url`.
-7. `data/contacts.ts` — email, LinkedIn, GitHub, website. Set both `value` and
-   `url`; leave `url` as `null` until the real link exists.
-8. `public/Poornima_resume.pdf` — the original downloadable PDF. All resume
-   download links point directly at this file.
+| Update | File |
+| --- | --- |
+| Name, bio, and resume filename | `data/profile.ts` |
+| Education | `data/education.ts` |
+| Skills | `data/skills.ts` |
+| Experience | `data/experience.ts` |
+| Projects | `data/projects.ts` |
+| Awards and certifications | `data/achievements.ts` |
+| Links and contact details | `data/contacts.ts` |
+| Planet names, copy, and positions | `data/planets.ts` |
 
-Optional: `data/planets.ts` holds planet names, positions and taglines if you
-want to rename a section.
+The resume download links use the original file at
+`public/Poornima_resume.pdf`. If you replace it, keep that filename or update
+the `pdfPath` and `fileName` fields in `data/profile.ts` to match.
 
-The location is set to Mumbai, India in `data/education.ts`,
-`data/experience.ts` and `data/contacts.ts`.
+## Audio
 
-## Notes
+The ambient space track is served from `public/audio/deep-space.mp3`. See
+[AUDIO.md](AUDIO.md) for audio notes and replacement guidance.
 
-- The game is fully playable with placeholders in place.
-- Textures are generated procedurally at runtime with nearest-neighbour filtering.
-  No external images are downloaded. The deep-space loop is optional: put an
-  MP3 at `public/audio/deep-space.mp3` and the game loops it; without that file
-  it uses its own generated ambient sound. See [AUDIO.md](AUDIO.md).
-- Stars and asteroids use `InstancedMesh`; movement runs in one `useFrame` loop and
-  writes to refs, not React state.
-- `prefers-reduced-motion` reduces parallax, bobbing, pulses and camera damping.
-- Panels trap keyboard focus, restore it on close, and close with `ESC`.
+## Available scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the development server |
+| `npm run build` | Create an optimized production build |
+| `npm run start` | Run the production server |
+| `npm run lint` | Run the configured lint command |
+
+## Accessibility
+
+The interactive experience supports keyboard controls, focus-managed content
+panels, reduced motion, and a non-game `/resume` route so portfolio content is
+available without playing the game.
