@@ -19,10 +19,10 @@ export function mulberry32(seed: number) {
   };
 }
 
-function makeCanvas(size: number) {
+function makeCanvas(width: number, height = width) {
   const canvas = document.createElement("canvas");
-  canvas.width = size;
-  canvas.height = size;
+  canvas.width = width;
+  canvas.height = height;
   const ctx = canvas.getContext("2d")!;
   ctx.imageSmoothingEnabled = false;
   return { canvas, ctx };
@@ -274,6 +274,29 @@ export function getPlanetTexture(
       }
     }
 
+    return canvas;
+  });
+}
+
+/** Native canvas label texture for planet names. Keeping labels inside Three.js
+ * avoids HTML portal roots inside the Canvas renderer. */
+export function getPlanetLabelTexture(text: string, accent: string): THREE.Texture {
+  const key = `planet-label-${text}-${accent}`;
+  return cached(key, () => {
+    const width = Math.max(160, text.length * 13 + 28);
+    const height = 30;
+    const { canvas, ctx } = makeCanvas(width, height);
+    ctx.fillStyle = "rgba(5,11,30,0.78)";
+    ctx.fillRect(0, 0, width, height);
+    ctx.strokeStyle = accent;
+    ctx.globalAlpha = 0.8;
+    ctx.strokeRect(0.5, 0.5, width - 1, height - 1);
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = "#E0F2FE";
+    ctx.font = "bold 12px ui-monospace, SFMono-Regular, Menlo, monospace";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillText(text.toUpperCase(), width / 2, height / 2 + 0.5);
     return canvas;
   });
 }

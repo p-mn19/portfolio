@@ -7,6 +7,7 @@ import { planets, planetById } from "@/data/planets";
 import { useGameStore } from "@/store/gameStore";
 import PixelText from "@/components/PixelText";
 import MiniMap from "@/components/MiniMap";
+import WarpMenu from "@/components/WarpMenu";
 
 export function ResumeButton({
   compact = false,
@@ -118,6 +119,8 @@ export function GameHUD() {
           <span className="text-ice/85">ESC</span> Close
         </div>
       </div>
+
+      <WarpMenu />
 
       {/* Mobile keeps the detailed status card out of the flight area. The map
           opens in a dedicated layer instead, so it cannot collide with prompts. */}
