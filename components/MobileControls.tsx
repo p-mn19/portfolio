@@ -33,7 +33,10 @@ export function MobileControls({ onInteract, nearby }: { onInteract: () => void;
     joystickState.boost = magnitude > 0.92;
     const travel = Math.min(radius * 0.62, radius * magnitude);
     const angle = Math.atan2(dy, dx);
-    knob.style.transform = `translate(${Math.cos(angle) * travel}px, ${Math.sin(angle) * travel}px)`;
+    // Keep the knob's own centre anchored to the pad centre while it moves.
+    // Setting `transform` directly otherwise replaces Tailwind's -50% centring
+    // transform and makes the knob appear offset on touch devices.
+    knob.style.transform = `translate(-50%, -50%) translate(${Math.cos(angle) * travel}px, ${Math.sin(angle) * travel}px)`;
   }, []);
 
   const release = useCallback(() => {
@@ -42,7 +45,7 @@ export function MobileControls({ onInteract, nearby }: { onInteract: () => void;
     joystickState.y = 0;
     joystickState.active = false;
     joystickState.boost = false;
-    if (knobRef.current) knobRef.current.style.transform = "translate(0px, 0px)";
+    if (knobRef.current) knobRef.current.style.transform = "translate(-50%, -50%)";
   }, []);
 
   return (
@@ -77,7 +80,10 @@ export function MobileControls({ onInteract, nearby }: { onInteract: () => void;
         <div
           ref={knobRef}
           className="absolute left-1/2 top-1/2 h-12 w-12 -translate-x-1/2 -translate-y-1/2 border-2 border-cyan/70 bg-gradient-to-br from-electric/70 to-ink-900"
-          style={{ boxShadow: "0 0 16px rgba(56,189,248,0.5)" }}
+          style={{
+            boxShadow: "0 0 16px rgba(56,189,248,0.5)",
+            transform: "translate(-50%, -50%)",
+          }}
         />
         <span className="pointer-events-none absolute inset-x-0 bottom-1 text-center font-mono text-[8px] uppercase tracking-[0.2em] text-ice/40">
           Move

@@ -239,41 +239,44 @@ export function Planet({ planet, onSelect }: PlanetProps) {
 
       <Orbiters planet={planet} />
 
-      {labelVisible && (
-        <Html
-          center
-          position={[0, -planet.radius - 34, 0]}
-          zIndexRange={[20, 0]}
-          style={{ pointerEvents: "none", userSelect: "none" }}
+      {/* Html creates its own React root. Keep it mounted and hide its contents
+          instead of mounting/unmounting it as proximity changes. */}
+      <Html
+        center
+        position={[0, -planet.radius - 34, 0]}
+        zIndexRange={[20, 0]}
+        style={{ pointerEvents: "none", userSelect: "none" }}
+      >
+        <div
+          aria-hidden={!labelVisible}
+          style={{
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            gap: 2,
+            whiteSpace: "nowrap",
+            transform: "translateZ(0)",
+            opacity: labelVisible ? 1 : 0,
+            visibility: labelVisible ? "visible" : "hidden",
+          }}
         >
-          <div
+          <span
             style={{
-              display: "flex",
-              flexDirection: "column",
-              alignItems: "center",
-              gap: 2,
-              whiteSpace: "nowrap",
-              transform: "translateZ(0)",
+              fontFamily: "ui-monospace, monospace",
+              fontSize: 11,
+              letterSpacing: "0.16em",
+              textTransform: "uppercase",
+              color: nearby ? "#E0F2FE" : "#7DD3FC",
+              background: "rgba(5,11,30,0.72)",
+              border: `1px solid ${nearby ? "rgba(56,189,248,0.7)" : "rgba(56,189,248,0.25)"}`,
+              padding: "3px 7px",
+              textShadow: "0 0 8px rgba(56,189,248,0.6)",
             }}
           >
-            <span
-              style={{
-                fontFamily: "ui-monospace, monospace",
-                fontSize: 11,
-                letterSpacing: "0.16em",
-                textTransform: "uppercase",
-                color: nearby ? "#E0F2FE" : "#7DD3FC",
-                background: "rgba(5,11,30,0.72)",
-                border: `1px solid ${nearby ? "rgba(56,189,248,0.7)" : "rgba(56,189,248,0.25)"}`,
-                padding: "3px 7px",
-                textShadow: "0 0 8px rgba(56,189,248,0.6)",
-              }}
-            >
-              {planet.index}. {planet.name}
-            </span>
-          </div>
-        </Html>
-      )}
+            {planet.index}. {planet.name}
+          </span>
+        </div>
+      </Html>
     </group>
   );
 }

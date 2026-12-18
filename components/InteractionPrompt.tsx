@@ -21,7 +21,7 @@ export function InteractionPrompt() {
           animate={{ opacity: 1, y: 0, x: "-50%" }}
           exit={{ opacity: 0, y: 8, x: "-50%" }}
           transition={{ duration: 0.2 }}
-          className="pointer-events-none absolute bottom-44 left-1/2 z-20 flex w-max max-w-[calc(100vw-2rem)] items-center gap-3 border border-cyan/60 bg-ink-950/85 px-3 py-2.5 backdrop-blur-[2px] sm:px-4 lg:bottom-14"
+          className="pointer-events-none absolute bottom-40 left-1/2 z-20 flex w-max max-w-[calc(100vw-2rem)] items-center gap-3 border border-cyan/60 bg-ink-950/85 px-3 py-2.5 backdrop-blur-[2px] sm:bottom-44 sm:px-4 lg:bottom-14"
           style={{ boxShadow: "0 0 30px rgba(56,189,248,0.28)" }}
         >
           <span className="relative grid h-8 w-8 place-items-center border border-cyan/50">
@@ -61,7 +61,7 @@ export function ControlsHint() {
     <motion.div
       initial={{ opacity: 0, y: -8, x: "-50%" }}
       animate={{ opacity: 1, y: 0, x: "-50%" }}
-      className="pointer-events-none absolute left-1/2 top-20 z-20 flex w-max max-w-[calc(100vw-2rem)] items-center justify-center gap-2 whitespace-nowrap border border-cyan/30 bg-ink-950/80 px-3 py-2 font-mono text-[9px] uppercase tracking-[0.14em] text-ice/75 sm:top-24 sm:px-4 sm:text-[10px] sm:tracking-[0.16em]"
+      className="pointer-events-none absolute left-1/2 top-32 z-20 flex w-max max-w-[calc(100vw-2rem)] items-center justify-center gap-2 whitespace-nowrap border border-cyan/30 bg-ink-950/80 px-3 py-2 font-mono text-[9px] uppercase tracking-[0.14em] text-ice/75 sm:top-24 sm:px-4 sm:text-[10px] sm:tracking-[0.16em]"
     >
       <span className="hidden sm:inline">
         <span className="text-soft">WASD</span> move{" "}

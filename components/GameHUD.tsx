@@ -1,7 +1,7 @@
 "use client";
 
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowLeft, Download, Map, Volume2, VolumeX, CircleHelp } from "lucide-react";
+import { ArrowLeft, Download, Map, Volume2, VolumeX, CircleHelp, X } from "lucide-react";
 import { profile } from "@/data/profile";
 import { planets, planetById } from "@/data/planets";
 import { useGameStore } from "@/store/gameStore";
@@ -119,8 +119,51 @@ export function GameHUD() {
         </div>
       </div>
 
+      {/* Mobile keeps the detailed status card out of the flight area. The map
+          opens in a dedicated layer instead, so it cannot collide with prompts. */}
+      <div className="absolute right-3 top-[4.25rem] z-20 lg:hidden">
+        <button
+          type="button"
+          onClick={toggleMinimap}
+          aria-pressed={minimapOpen}
+          aria-label="Toggle mini-map"
+          className="inline-flex h-8 w-8 items-center justify-center border border-cyan/40 bg-ink-950/75 text-ice transition-colors hover:border-cyan hover:text-soft"
+        >
+          <Map aria-hidden="true" className="h-3.5 w-3.5" />
+        </button>
+      </div>
+
+      <AnimatePresence>
+        {minimapOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="absolute inset-0 z-30 grid place-items-center bg-ink-950/55 p-4 lg:hidden"
+          >
+            <motion.div
+              initial={{ opacity: 0, scale: 0.94 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.94 }}
+              transition={{ duration: 0.18 }}
+              className="relative border border-cyan/35 bg-ink-950/95 p-3 shadow-[0_0_32px_rgba(56,189,248,0.2)]"
+            >
+              <button
+                type="button"
+                onClick={toggleMinimap}
+                aria-label="Close mini-map"
+                className="absolute right-2 top-2 inline-flex h-6 w-6 items-center justify-center border border-cyan/30 text-ice/70 transition-colors hover:border-cyan hover:text-soft"
+              >
+                <X aria-hidden="true" className="h-3.5 w-3.5" />
+              </button>
+              <MiniMap />
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+
       {/* status */}
-      <div className="absolute bottom-44 right-3 z-20 flex flex-col items-end gap-2 sm:bottom-48 lg:bottom-5 lg:right-5">
+      <div className="absolute bottom-5 right-5 z-20 hidden flex-col items-end gap-2 lg:flex">
         <AnimatePresence>
           {minimapOpen && (
             <motion.div

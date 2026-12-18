@@ -13,6 +13,7 @@ import GameHUD from "@/components/GameHUD";
 import InteractionPrompt, { ControlsHint } from "@/components/InteractionPrompt";
 import PlanetInfoPanel from "@/components/PlanetInfoPanel";
 import MobileControls from "@/components/MobileControls";
+import NearestPlanetIndicator from "@/components/NearestPlanetIndicator";
 import HelpOverlay from "@/components/HelpOverlay";
 import LoadingScreen from "@/components/LoadingScreen";
 
@@ -72,6 +73,7 @@ export default function HomePage() {
         {phase === "playing" && (
           <>
             <GameHUD />
+            <NearestPlanetIndicator />
             <InteractionPrompt />
             <ControlsHint />
             <MobileControls
